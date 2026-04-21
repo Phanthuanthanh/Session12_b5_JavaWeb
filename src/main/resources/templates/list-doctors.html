@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách bác sĩ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+        th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .message-success { color: #0f7b0f; }
+        .message-error { color: #b00020; }
+    </style>
+</head>
+<body>
+<h1>Medical Management System - Doctor Edition</h1>
+<p>Port: <strong th:text="${serverPort}"></strong> | Context Path: <strong th:text="${contextPath}"></strong></p>
+
+<div class="top-bar">
+    <form th:action="@{/doctors}" method="get">
+        <label for="phone">Tìm theo số điện thoại:</label>
+        <input id="phone" name="phone" th:value="${phone}" placeholder="Nhập số điện thoại">
+        <button type="submit">Tìm kiếm</button>
+        <a th:href="@{/doctors}">Xóa lọc</a>
+    </form>
+    <a th:href="@{/doctors/add}">+ Thêm bác sĩ</a>
+</div>
+
+<p class="message-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+<p class="message-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Mã bác sĩ</th>
+        <th>Avatar</th>
+        <th>Họ tên</th>
+        <th>Chuyên khoa</th>
+        <th>Năm kinh nghiệm</th>
+        <th>Số điện thoại</th>
+        <th>Địa chỉ</th>
+        <th>Ngày vào làm</th>
+        <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(doctors)}">
+        <td colspan="9">Không có dữ liệu bác sĩ phù hợp.</td>
+    </tr>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.doctorId}"></td>
+        <td>
+            <img th:src="@{'/images/' + ${doctor.avatarFileName}}" alt="avatar">
+        </td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialty}"></td>
+        <td th:text="${doctor.yearsExperience}"></td>
+        <td th:text="${doctor.phoneNumber}"></td>
+        <td th:text="${doctor.address}"></td>
+        <td th:text="${doctor.joinDate}"></td>
+        <td>
+            <a th:href="@{'/doctors/edit/' + ${doctor.doctorId}}">Cập nhật</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+

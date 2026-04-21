@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Thêm bác sĩ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        form { max-width: 700px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .actions { margin-top: 16px; display: flex; gap: 12px; }
+        .message-error { color: #b00020; }
+    </style>
+</head>
+<body>
+<h2 th:text="${title}">Thêm mới bác sĩ</h2>
+<p class="message-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+<form th:action="@{${formAction}}" th:object="${doctor}" method="post">
+    <div class="form-group">
+        <label for="doctorId">Mã bác sĩ</label>
+        <input id="doctorId" type="text" th:field="*{doctorId}" placeholder="Ví dụ: BS003" required>
+    </div>
+
+    <div class="form-group">
+        <label for="name">Họ tên</label>
+        <input id="name" type="text" th:field="*{name}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="specialty">Chuyên khoa</label>
+        <input id="specialty" type="text" th:field="*{specialty}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="yearsExperience">Năm kinh nghiệm</label>
+        <input id="yearsExperience" type="number" min="0" th:field="*{yearsExperience}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="phoneNumber">Số điện thoại</label>
+        <input id="phoneNumber" type="text" th:field="*{phoneNumber}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="address">Địa chỉ</label>
+        <input id="address" type="text" th:field="*{address}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="joinDate">Ngày vào làm việc</label>
+        <input id="joinDate" type="date" th:field="*{joinDate}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="avatarFileName">Tên file avatar (đặt trong static/images)</label>
+        <input id="avatarFileName" type="text" th:field="*{avatarFileName}" placeholder="doctor1.jpg" required>
+    </div>
+
+    <div class="actions">
+        <button type="submit" th:text="${isEdit} ? 'Lưu cập nhật' : 'Thêm bác sĩ'"></button>
+        <a th:href="@{/doctors}">Quay về danh sách</a>
+    </div>
+</form>
+</body>
+</html>
+
